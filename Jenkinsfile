@@ -1,6 +1,30 @@
 
-stage('Checkout Evaluation Script') {
-    steps {
-        bat 'git clone --branch main https://github.com/Pratiksha013/evaluation-script.git evaluation-script'
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout Application') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Checkout Evaluation Script') {
+            steps {
+                bat 'git clone --branch main https://github.com/Pratiksha013/evaluation-script.git evaluation-script'
+            }
+        }
+
+        stage('Evaluate Application') {
+            steps {
+                bat 'python evaluation-script\\evaluate.py .'
+            }
+        }
+
+        stage('Show Evaluation Report') {
+            steps {
+                bat 'type evaluation-script\\evaluation-report.txt'
+            }
+        }
     }
 }
